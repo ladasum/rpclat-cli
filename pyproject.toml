@@ -1,0 +1,9 @@
+[project]
+name = "rpclat-cli"
+version = "0.1.0"
+description = "Measure JSON-RPC latency and block freshness across endpoints."
+authors = [{ name = "Pablo Santos" }]
+requires-python = ">=3.10"
+
+[project.scripts]
+rpclat = "rpclat.cli:main"
