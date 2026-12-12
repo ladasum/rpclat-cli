@@ -84,6 +84,14 @@ class SummarizeTest(unittest.TestCase):
         self.assertEqual(probe.percentile([5.0, 1.0, 3.0, 2.0], 0.95), 5.0)
 
 
+class FormatReportTest(unittest.TestCase):
+    def test_failed_endpoint_shows_dashes(self):
+        summaries = probe.summarize([probe.Sample("local", False, 4.0, error="timeout")])
+        row = probe.format_report(summaries).splitlines()[2].split()
+        self.assertEqual(row[0], "local")
+        self.assertEqual(row[-2:], ["-", "-"])
+
+
 class StoreTest(unittest.TestCase):
     def test_samples_are_persisted(self):
         with tempfile.TemporaryDirectory() as tmp:
